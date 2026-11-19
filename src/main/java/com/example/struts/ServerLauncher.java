@@ -9,7 +9,7 @@ import org.apache.catalina.webresources.DirResourceSet;
 import org.apache.catalina.webresources.StandardRoot;
 
 public class ServerLauncher {
-
+    
     public static void main(String[] args) throws Exception {
         int port = 8080;
         String portProp = System.getProperty("server.port");
