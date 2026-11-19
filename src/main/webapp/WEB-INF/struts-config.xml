@@ -8,7 +8,6 @@
     <!-- Form Beans -->
     <form-beans>
         <form-bean name="loginForm" type="com.example.struts.form.LoginForm"/>
-        <form-bean name="customerForm" type="com.example.struts.form.CustomerForm"/>
         <form-bean name="documentForm" type="com.example.struts.form.DocumentForm"/>
     </form-beans>
 
@@ -43,17 +42,6 @@
             <forward name="success" path="/login.jsp" redirect="true"/>
         </action>
 
-        <!-- Route: Customer Management -->
-        <action path="/customer"
-                type="com.example.struts.action.CustomerAction"
-                name="customerForm"
-                scope="request"
-                input="/customer.jsp"
-                validate="false">
-            <forward name="list" path="/customer.jsp"/>
-            <forward name="redirectList" path="/customer.do" redirect="true"/>
-        </action>
-
         <!-- Document -->
         <action path="/document"
                 type="com.example.struts.action.DocumentAction"
@@ -62,6 +50,8 @@
                 input="/document.jsp"
                 validate="false">
             <forward name="list" path="/document.jsp"/>
+            <forward name="form" path="/documentForm.jsp"/>
+            <forward name="redirectList" path="/document.do" redirect="true"/>
         </action>
     </action-mappings>
 

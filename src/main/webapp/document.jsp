@@ -13,9 +13,7 @@
     <div class="navbar">
         <strong>Struts 1 + Java 21 Demo</strong>
         <div>
-            <a href="<%=request.getContextPath()%>/welcome.do">Home</a>
-            <a href="<%=request.getContextPath()%>/customer.do">Manajemen Pelanggan</a>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <logic:present name="user" scope="session">
+            <a href="<%=request.getContextPath()%>/welcome.do">Home</a>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         <logic:present name="user" scope="session">
                 <a href="<%=request.getContextPath()%>/logout.do" id="nav-logout"><bean:message key="login.logout"/></a>
             </logic:present>
             <logic:notPresent name="user" scope="session">
@@ -41,7 +39,7 @@
         <div class="card">
             <h3><bean:message key="document.form.heading"/></h3>
             <html:form action="/document.do" method="post">
-                <html:hidden property="action" value="save" />
+                <html:hidden property="action" value="save"/>
                 <html:hidden property="editMode" />
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
@@ -100,6 +98,14 @@
         </div>
         <div class="card">
             <h3><bean:message key="document.heading"/></h3>
+            <form action="<%=request.getContextPath()%>/document.do" method="get"
+                >
+            <input type="text" name="q" id="search-q" class="form-control"
+            placeholder="Cari kode atau nama dokumen"
+            value="<bean:write name="q"/>">
+                <button type="submit" id="btn-search" class="btn btn-primary">Cari</button>
+                <a href="<%=request.getContextPath()%>/document.do" id="btn-search-reset" class="btn btn-secondary">Reset</a>
+            </form>
             <table id="document-table">
                 <thead>
                     <tr>
@@ -129,11 +135,11 @@
                                 </td>
                                 <td>
                                     <a href="<%=request.getContextPath()%>/document.do?action=edit&kodeDokumen=<bean:write name="doc" property="kodeDokumen"/>"
-                                       class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Edit</a>
+                                    class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Edit</a>
 
                                     <a href="<%=request.getContextPath()%>/document.do?action=delete&kodeDokumen=<bean:write name="doc" property="kodeDokumen"/>"
-                                       class="btn btn-danger"
-                                       onclick="return confirm('Yakin hapus dokumen ini?');">Hapus</a>
+                                    class="btn btn-danger"
+                                    onclick="return confirm('Yakin hapus dokumen ini?');">Hapus</a>
                                 </td>
                             </tr>
                         </logic:iterate>
@@ -151,7 +157,7 @@
             <div id="pagination" style="margin-top: 1rem; display: flex; gap: 0.5rem; align-items: center;">
                 <logic:equal name="hasPrev" value="true">
                     <a id="btn-prev" class="btn btn-secondary"
-                    href="<%=request.getContextPath()%>/document.do?page=<bean:write name="prevPage"/>"><-</a>
+                    href="<%=request.getContextPath()%>/document.do?page=<bean:write name="prevPage"/>&q=<bean:write name="qEnc"/>"><-</a>
                 </logic:equal>
                 <logic:notEqual name="hasPrev" value="true">
                     <span id="btn-prev" class="btn btn-secondary" style="opacity:0.5; pointer-events:none;"><-</span>
@@ -164,7 +170,7 @@
 
                 <logic:equal name="hasNext" value="true">
                     <a id="btn-next" class="btn btn-secondary"
-                    href="<%=request.getContextPath()%>/document.do?page=<bean:write name="nextPage"/>">-></a>
+                    href="<%=request.getContextPath()%>/document.do?page=<bean:write name="nextPage"/>&q=<bean:write name="qEnc"/>">-></a>
                 </logic:equal>
                 <logic:notEqual name="hasNext" value="true">
                     <span id="btn-next" class="btn btn-secondary" style="opacity:0.5; pointer-events:none;">-></span>
