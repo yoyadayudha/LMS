@@ -42,8 +42,7 @@
             
         <div class="card">
             <h3><bean:message key="document.heading"/></h3>
-            <form action="<%=request.getContextPath()%>/document.do" method="get"
-                >
+            <form action="<%=request.getContextPath()%>/document.do" method="get">
             <input type="text" name="q" id="search-q" class="form-control"
             placeholder="Cari kode atau nama dokumen"
             value="<bean:write name="q"/>">

@@ -186,3 +186,16 @@ tr:hover {
     background-color: #dbeafe;
     color: #1e40af;
 }
+
+.error-text {
+    color: #dc2626;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.25rem;
+    min-height: 1.1rem;
+}
+
+.input-error {
+    border-color: #dc2626 !important;
+}
+
