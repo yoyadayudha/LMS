@@ -51,15 +51,14 @@ public class DocumentAction extends Action{
             return mapping.findForward("form");
         }
 
-        if("cekKode".equalsIgnoreCase("action")){
+        if("cekKode".equalsIgnoreCase(action)){
             String kode = request.getParameter("kodeDokumen");
             boolean ada = false;
             if(kode != null && !kode.trim().isEmpty()
                 && dao.findById(kode.trim()) != null){
                 ada = true;
-                    
             }
-            response.setContentType("text/plain;charset-UTF-8");
+            response.setContentType("text/plain;charset=UTF-8");
             response.getWriter().write(ada ? "ADA" : "TIDAK");
             return null;
         }

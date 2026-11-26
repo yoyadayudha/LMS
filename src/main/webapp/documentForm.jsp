@@ -9,7 +9,7 @@
     <title><bean:message key="document.title"/></title>
     <link rel="stylesheet" href="<%=request.getContextPath()%>/css/style.css">
 </head>
-<body>
+<body data-ctx="<%=request.getContextPath()%>">
     <div class="navbar">
         <strong>Struts 1 + Java 21 Demo</strong>
         <div>
@@ -37,7 +37,7 @@
                 <logic:equal name="documentForm" property="editMode" value="true">Edit Dokumen</logic:equal>
                 <logic:notEqual name="documentForm" property="editMode" value="true">Tambah Dokumen</logic:notEqual>
             </h3>
-            <html:form action="/document.do" method="post">
+            <html:form action="/document.do" method="post" styleId="doc-form">
                 <html:hidden property="action" value="save"/>
                 <html:hidden property="editMode" />
                 <input type="hidden" name="page" value="<bean:write name="backPage"/>">
@@ -52,11 +52,13 @@
                         <logic:notEqual name="documentForm" property="editMode" value="true">
                             <html:text property="kodeDokumen" styleId="doc-kode" styleClass="form-control" maxlength="32" />
                         </logic:notEqual>
+                        <span class="error-text" id="err-kode"></span> 
                     </div>
 
                     <div class="form-group">
                         <label for="doc-nama"><bean:message key="document.nama"/> *</label>
                         <html:text property="namaDokumen" styleId="doc-nama" styleClass="form-control" maxlength="255" />
+                        <span class="error-text" id="err-nama"></span>
                     </div>
 
                     <div class="form-group">
@@ -67,6 +69,7 @@
                             <html:option value="Dokumen Pendukung Jaminan">Dokumen Pendukung Jaminan</html:option>
                             <html:option value="Dokumen Bukti Kepemilikan">Dokumen Bukti Kepemilikan</html:option>
                         </html:select>
+                        <span class="error-text" id="err-kategori"></span>
                     </div>
 
                     <div class="form-group">
@@ -77,6 +80,7 @@
                             <html:option value="Dosir Asli Jaminan">Dosir Asli Jaminan</html:option>
                             <html:option value="Dosir Harian">Dosir Harian</html:option>
                         </html:select>
+                        <span class="error-text" id="err-tipe"></span>
                     </div>
                 </div>
 
@@ -100,5 +104,6 @@
         </div>
         
     </div>
+        <script src="<%=request.getContextPath()%>/js/document-form.js"></script>
 </body>
 </html>
