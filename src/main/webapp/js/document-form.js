@@ -76,7 +76,7 @@
     if(kode === "") {
         return;
     }
-    fetch(ctx + "/document.do?action=cekKode&&kodeDokumen=" + encodeURIComponent(kode))
+    fetch(ctx + "/document.do?action=cekKode&kodeDokumen=" + encodeURIComponent(kode))
         .then(function (r) { return r.text(); })
         .then(function (hasil){
             kodeDuplikat = (hasil.trim() === "ADA");
