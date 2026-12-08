@@ -53,6 +53,13 @@
             <forward name="form" path="/documentForm.jsp"/>
             <forward name="redirectList" path="/document.do" redirect="true"/>
         </action>
+
+        <action path="/receiveCredit"
+                type="com.example.struts.action.ReceiveCreditAction"
+                validate="false">
+            
+        </action>
+
     </action-mappings>
 
     <!-- Message Resources -->
