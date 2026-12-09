@@ -39,7 +39,6 @@ public class ReceiveCreditAction extends Action {
 
         String rawJson = sb.toString();
         if (rawJson.trim().isEmpty()) {
-
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             out.print("");
             out.flush();
