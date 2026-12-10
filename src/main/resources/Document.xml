@@ -78,4 +78,18 @@
         LIMIT #limit# OFFSET #offset#
     </select>
 
+    <select id="selectMandatoryActiveDocuments" resultMap="documentResult">
+        SELECT kode_dokumen, nama_dokumen, kategori_dokumen, tipe_dosir, aktif
+        FROM DOCUMENT
+        WHERE aktif = true AND kategori_dokumen = 'Dokumen Wajib'
+        ORDER BY kode_dokumen
+    </select>
+
+    <select id="selectAllActiveDocuments" resultMap="documentResult">
+        SELECT kode_dokumen, nama_dokumen, kategori_dokumen, tipe_dosir, aktif
+        FROM DOCUMENT
+        WHERE aktif = true
+        ORDER BY kode_dokumen
+    </select>
+
 </sqlMap>

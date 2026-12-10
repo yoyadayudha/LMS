@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN"
+    "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+
+<sqlMap namespace="Credit">
+
+    <resultMap id="creditAppResult" class="com.example.struts.model.CreditApplication">
+        <result property="noReferensi" column="no_referensi"/>
+        <result property="tipeProduk" column="tipe_produk"/>
+        <result property="idCustomer" column="id_customer"/>
+        <result property="namaDebitur" column="nama_debitur"/>
+        <result property="userAo" column="user_ao"/>
+        <result property="kodeTipePinjaman" column="kode_tipe_pinjaman"/>
+        <result property="namaTipePinjaman" column="nama_tipe_pinjaman"/>
+        <result property="plafond" column="plafond"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <resultMap id="creditDocResult" class="com.example.struts.model.CreditDocument">
+        <result property="id" column="id"/>
+        <result property="noReferensi" column="no_referensi"/>
+        <result property="kodeDokumen" column="kode_dokumen"/>
+        <result property="namaDokumen" column="nama_dokumen"/>
+        <result property="kategoriDokumen" column="kategori_dokumen"/>
+        <result property="noDokumen" column="no_dokumen"/>
+        <result property="tglDokumen" column="tgl_dokumen"/>
+        <result property="keterangan" column="keterangan"/>
+    </resultMap>
+
+   <select id="selectAllCreditApplication" resultMap="creditAppResult">
+        SELECT no_referensi, tipe_produk, id_customer, nama_debitur, user_ao, kode_tipe_pinjaman,
+        nama_tipe_pinjaman, plafond, status
+        FROM CREDIT_APPLICATION
+        ORDER BY no_referensi DESC
+    </select>
+
+</sqlMap>

@@ -123,4 +123,22 @@ public class DocumentDao {
         return params;
     }
 
+    @SuppressWarnings ("unchecked")
+    public List<Document> listMandatoryActive(){
+        try{
+            return sqlMap.queryForList("selectMandatoryActiveDocuments");
+        } catch (SQLException e){
+            throw new DataAccessException("list dokumen wajiv gagal", e);
+        }
+    }
+
+    @SuppressWarnings ("unchecked")
+    public List<Document> listActive(){
+        try{
+            return sqlMap.queryForList("selectAllActiveDocuments");
+        } catch (SQLException e){
+            throw new DataAccessException("list dokumen wajiv gagal", e);
+        }
+    }
+
 }
