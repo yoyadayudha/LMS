@@ -34,4 +34,61 @@
         ORDER BY no_referensi DESC
     </select>
 
+    <select id="selectCreditApplicationByRef" resultMap="creditAppResult">
+        SELECT no_referensi, tipe_produk, id_customer, nama_debitur, user_ao, kode_tipe_pinjaman,
+        nama_tipe_pinjaman, plafond, status
+        FROM CREDIT_APPLICATION
+        WHERE no_referensi = #value#
+    </select>
+
+    <insert id="insertCreditApplication" parameterClass="com.example.struts.model.CreditApplication">
+        INSERT INTO CREDIT_APPLICATION(
+             no_referensi, tipe_produk, id_customer, nama_debitur, user_ao, kode_tipe_pinjaman,
+        nama_tipe_pinjaman, plafond, status
+        )
+        VALUES(
+            #noReferensi#, #tipeProduk#, #idCustomer#, #namaDebitur#, #userAo#,
+            #kodeTipePinjaman#, #namaTipePinjaman#, #plafond#, #status#
+        )
+    </insert>
+
+    <update id="updateCreditApplicationStatus" parameterClass="java.util.Map">
+        UPDATE CREDIT_APPLICATION
+        SET status = #status#
+        WHERE no_referensi = #noReferensi#
+    </update>
+
+    <select id="selectCreditDocumentsByRef" resultMap="creditAppResult">
+        SELECT no_referensi, tipe_produk, id_customer, nama_debitur, user_ao, kode_tipe_pinjaman,
+        nama_tipe_pinjaman, plafond, status
+        FROM CREDIT_APPLICATION
+        WHERE no_referensi = #value#
+        ORDER BY id ASC
+    </select>
+
+    <select id="countCreditDocumentByRefAndKode" parameterClass="java.util.Map" resultMap="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM CREDIT_DOCUMENT
+        WHERE no_referensi = #noReferensi# AND kode_dokumen = #kodeDokumen#   
+    </select>
+
+    <insert id="insertCreditApplication" parameterClass="com.example.struts.model.CreditDocument">
+        INSERT INTO CREDIT_DOCUMENT(
+             no_referensi, kode_dokumen, nama_dokumen, kategori_dokumen, no_dokumen, tgl_dokumen,
+        keterangan
+        )
+        VALUES(
+            #noReferensi#, #kodeDokumen#, #namaDokumen#, #kategoriDokumen#, #noDokumen#,
+            #tglDokumen#, #keterangan#
+        )
+    </insert>
+
+    <update id="updateCreditDocumentFields" parameterClass="com.example.struts.model.CreditDocument">
+        UPDATE CREDIT_DOCUMENT
+        SET no_dokumen = #noDokumen#,
+            tgl_dokumen = #tglDokumen#,
+            keterangan = #keterangan#
+        WHERE id = #id#
+    </update>
+
 </sqlMap>
