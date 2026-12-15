@@ -39,7 +39,6 @@ public class CreditDao {
                             + " no_dokumen VARCHAR(100),"
                             + " tgl_dokumen VARCHAR(20),"
                             + " keterangan VARCHAR(500))");
-            conn.commit();
         } catch (SQLException e) {
             throw new DataAccessException("buat tabel kredit gagal", e);
         }
