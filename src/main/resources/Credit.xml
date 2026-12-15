@@ -72,7 +72,7 @@
         WHERE no_referensi = #noReferensi# AND kode_dokumen = #kodeDokumen#   
     </select>
 
-    <insert id="insertCreditApplication" parameterClass="com.example.struts.model.CreditDocument">
+    <insert id="insertCreditDocument" parameterClass="com.example.struts.model.CreditDocument">
         INSERT INTO CREDIT_DOCUMENT(
              no_referensi, kode_dokumen, nama_dokumen, kategori_dokumen, no_dokumen, tgl_dokumen,
         keterangan
