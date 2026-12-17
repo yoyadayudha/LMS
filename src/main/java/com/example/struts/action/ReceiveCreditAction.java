@@ -2,6 +2,7 @@ package com.example.struts.action;
 
 import java.io.BufferedReader;
 import java.io.PrintWriter;
+import java.util.List;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -11,6 +12,11 @@ import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
 
+import com.example.struts.db.CreditDao;
+import com.example.struts.db.DocumentDao;
+import com.example.struts.model.CreditApplication;
+import com.example.struts.model.CreditDocument;
+import com.example.struts.model.Document;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -67,6 +73,38 @@ public class ReceiveCreditAction extends Action {
         System.out.println("Kode Tipe Pinjaman  : " + kodeTipePinjaman);
         System.out.println("Nama Tipe Pinjaman  : " + namaTipePinjaman);
         System.out.println("Plafond             : " + plafond);
+
+        CreditDao creditDao = new CreditDao();
+        DocumentDao documentDao = new DocumentDao();
+
+        if (creditDao.findByRef(noReferensi) == null){
+            CreditApplication app = new CreditApplication();
+            app.setNoReferensi(noReferensi);
+            app.setTipeProduk(tipeProduk);
+            app.setIdCustomer(idCustomer);
+            app.setNamaDebitur(namaDebitur);
+            app.setUserAo(userAo);
+            app.setKodeTipePinjaman(kodeTipePinjaman);
+            app.setNamaTipePinjaman(namaTipePinjaman);
+            app.setPlafond(plafond);
+            creditDao.insertCredit(app);
+        }
+
+        List<Document> mandatoryDocs = documentDao.listMandatoryActive();
+            for (Document doc : mandatoryDocs){
+                if(!creditDao.existsDocument(noReferensi, doc.getKodeDokumen())){
+                    CreditDocument cd = new CreditDocument();
+                    cd.setNoReferensi(noReferensi);
+                    cd.setKodeDokumen(doc.getKodeDokumen());
+                    cd.setNamaDokumen(doc.getNamaDokumen());
+
+                    cd.setKategoriDokumen(doc.getKategoriDokumen());
+                    cd.setNoDokumen("");
+                    cd.setTglDokumen("");
+                    cd.setKeterangan("");
+                    creditDao.insertCreditDocument(cd);
+                }
+            }
 
         JsonObject reply = new JsonObject();
         reply.addProperty("status", "RECEIVED");
