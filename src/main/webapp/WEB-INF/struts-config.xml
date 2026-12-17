@@ -57,7 +57,6 @@
         <action path="/receiveCredit"
                 type="com.example.struts.action.ReceiveCreditAction"
                 validate="false">
-            
         </action>
 
     </action-mappings>

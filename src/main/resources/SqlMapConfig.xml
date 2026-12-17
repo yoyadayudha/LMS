@@ -16,5 +16,6 @@
 
     <sqlMap resource="Document.xml"/>
     <sqlMap resource="User.xml"/>
+    <sqlMap resource="Credit.xml"/>
 
 </sqlMapConfig>

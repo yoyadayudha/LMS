@@ -68,6 +68,7 @@
                             <html:option value="Dokumen Pengikatan Kredit">Dokumen Pengikatan Kredit</html:option>
                             <html:option value="Dokumen Pendukung Jaminan">Dokumen Pendukung Jaminan</html:option>
                             <html:option value="Dokumen Bukti Kepemilikan">Dokumen Bukti Kepemilikan</html:option>
+                            <html:option value="Dokumen Wajib">Dokumen Wajib</html:option>
                         </html:select>
                         <span class="error-text" id="err-kategori"></span>
                     </div>
