@@ -59,6 +59,15 @@
                 validate="false">
         </action>
 
+        <!-- Penerimaan Dokumen -->
+        <action path="/penerimaan"
+                type="com.example.struts.action.PenerimaanAction"
+                validate="false">
+            <forward name="list" path="/penerimaanList.jsp"/>
+            <forward name="detail" path="/penerimaanDetail.jsp"/>
+            <forward name="redirectList" path="/document.do" redirect="true"/>
+        </action>
+
     </action-mappings>
 
     <!-- Message Resources -->
