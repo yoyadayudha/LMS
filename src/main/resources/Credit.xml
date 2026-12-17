@@ -91,4 +91,28 @@
         WHERE id = #id#
     </update>
 
+    <select id="countCredits" parameterClass="java.util.Map" resultClass="java.lang.Integer">
+        SELECT COUNT (*) FROM CREDIT_APPLICATION
+        <dynamic prepend="WHERE">
+            <isNotEmpty property="q">
+                LOWER(no_referensi) LIKE #cari#
+                OR LOWER(nama_debitur) LIKE #cari#
+            </isNotEmpty>
+        </dynamic>
+    </select>
+
+    <select id="searchCreditsPaged" parameterClass="java.util.Map" resultMap="creditAppResult">
+        SELECT no_referensi, tipe_produk, id_customer, nama_debitur, user_ao, kode_tipe_pinjaman,
+        nama_tipe_pinjaman, plafond, status
+        FROM CREDIT_APPLICATION
+        <dynamic prepend="WHERE">
+            <isNotEmpty property="q">
+                LOWER(no_referensi) LIKE #cari#
+                OR LOWER(nama_debitur) LIKE #cari#
+            </isNotEmpty>
+        </dynamic>
+        ORDER BY no_referensi DESC
+        LIMIT #limit# OFFSET #offset#
+    </select>
+
 </sqlMap>

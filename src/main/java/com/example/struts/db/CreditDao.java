@@ -117,4 +117,36 @@ public class CreditDao {
         }
     }
 
+    public int countCredits(String q){
+        try{
+            Map<String, Object> params = bikinParams(q, 0, 0);
+            Integer total = (Integer) sqlMap.queryForObject("countCredits", params);
+            return total == null ? 0 : total.intValue();
+        } catch (SQLException e){
+            throw new DataAccessException("hitung kredit (search) gagal", e);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<CreditApplication> listCredits(String q, int limit, int offset){
+        try{
+            Map<String, Object> params = bikinParams(q, limit, offset);
+            return sqlMap.queryForList("searchCreditsPaged", params);
+        }catch (SQLException e){
+            throw new DataAccessException("list kredit paged gagal", e);
+        }
+    }
+
+    private Map<String, Object> bikinParams(String q, int limit, int offset){
+        Map<String, Object> params = new HashMap<>();
+        if(q != null && !q.trim().isEmpty()){
+            String kata = q.trim().toLowerCase();
+            params.put("q", kata);
+            params.put("cari", "%" + kata + "%");
+        }
+        params.put("limit", limit);
+        params.put("offset", offset);
+        return params;
+    }
+
 }

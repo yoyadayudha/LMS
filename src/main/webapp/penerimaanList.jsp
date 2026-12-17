@@ -45,12 +45,10 @@
             <h3>Tasklist Penerimaan Dokumen</h3>
             <form action="<%=request.getContextPath()%>/penerimaan.do" method="get">
             <input type="text" name="q" id="search-q" class="form-control"
-            placeholder="Cari kode atau nama dokumen"
+            placeholder="Cari no referensi atau nama debitur"
             value="<bean:write name="q"/>">
                 <button type="submit" id="btn-search" class="btn btn-primary">Cari</button>
                 <a href="<%=request.getContextPath()%>/penerimaan.do" id="btn-search-reset" class="btn btn-secondary">Reset</a>
-                <a href="<%=request.getContextPath()%>/penerimaan.do?action=add&page=<bean:write name="halaman"/>&q=<bean:write name="qEnc"/>"
-                    id="btn-add" class="btn btn-primary">Tambah Dokumen</a>
             </form>
             <table id="penerimaan">
                 <thead>
@@ -74,12 +72,8 @@
                                 <td><bean:write name="credit" property="userAo"/></td>
                                
                                 <td>
-                                    <a href="<%=request.getContextPath()%>/document.do?action=edit&kodeDokumen=<bean:write name="doc" property="kodeDokumen"/>&page=<bean:write name="halaman"/>&q=<bean:write name="qEnc"/>"
-                                    class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Edit</a>
-
-                                    <a href="<%=request.getContextPath()%>/document.do?action=delete&kodeDokumen=<bean:write name="doc" property="kodeDokumen"/>&page=<bean:write name="halaman"/>&q=<bean:write name="qEnc"/>"
-                                    class="btn btn-danger"
-                                    onclick="return confirm('Yakin hapus dokumen ini?');">Hapus</a>
+                                    <a href="<%=request.getContextPath()%>/penerimaan.do?action=detail&noReferensi=<bean:write name="credit" property="noReferensi"/>&page=<bean:write name="halaman"/>&q=<bean:write name="qEnc"/>"
+                                    class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Penerimaan</a>
                                 </td>
                             </tr>
                         </logic:iterate>
@@ -97,7 +91,7 @@
             <div id="pagination" style="margin-top: 1rem; display: flex; gap: 0.5rem; align-items: center;">
                 <logic:equal name="hasPrev" value="true">
                     <a id="btn-prev" class="btn btn-secondary"
-                    href="<%=request.getContextPath()%>/document.do?page=<bean:write name="prevPage"/>&q=<bean:write name="qEnc"/>"><-</a>
+                    href="<%=request.getContextPath()%>/penerimaan.do?page=<bean:write name="prevPage"/>&q=<bean:write name="qEnc"/>"><-</a>
                 </logic:equal>
                 <logic:notEqual name="hasPrev" value="true">
                     <span id="btn-prev" class="btn btn-secondary" style="opacity:0.5; pointer-events:none;"><-</span>
@@ -110,7 +104,7 @@
 
                 <logic:equal name="hasNext" value="true">
                     <a id="btn-next" class="btn btn-secondary"
-                    href="<%=request.getContextPath()%>/document.do?page=<bean:write name="nextPage"/>&q=<bean:write name="qEnc"/>">-></a>
+                    href="<%=request.getContextPath()%>/penerimaan.do?page=<bean:write name="nextPage"/>&q=<bean:write name="qEnc"/>">-></a>
                 </logic:equal>
                 <logic:notEqual name="hasNext" value="true">
                     <span id="btn-next" class="btn btn-secondary" style="opacity:0.5; pointer-events:none;">-></span>
