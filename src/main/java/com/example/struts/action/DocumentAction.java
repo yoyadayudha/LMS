@@ -25,7 +25,7 @@ public class DocumentAction extends Action{
 
     @Override
     public ActionForward execute(ActionMapping mapping,
-                                ActionForm form,
+                                    ActionForm form,
                                 HttpServletRequest request,
                                 HttpServletResponse response) throws Exception {
 

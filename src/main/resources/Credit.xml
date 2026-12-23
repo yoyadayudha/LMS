@@ -115,4 +115,27 @@
         LIMIT #limit# OFFSET #offset#
     </select>
 
+    <select id="countCreditDocuments" parameterClass="java.util.Map" resultClass="java.lang.Integer">
+        SELECT COUNT (*) FROM CREDIT_DOCUMENT
+        WHERE no_referensi = #noReferensi#
+            <isNotEmpty property="q">
+                AND LOWER(nama_dokumen) LIKE #cari#
+                OR LOWER(kategori_dokumen) LIKE #cari#
+            </isNotEmpty>
+    </select>
+
+    <select id="searchCreditDocumentsPaged" parameterClass="java.util.Map" resultMap="creditDocResult">
+        SELECT id, no_referensi, kode_dokumen, nama_dokumen, kategori_dokumen,
+            no_dokumen, tgl_dokumen, keterangan
+        FROM CREDIT_DOCUMENT
+        <!-- <dynamic prepend="WHERE"> -->
+            <isNotEmpty property="q">
+                AND LOWER(nama_dokumen) LIKE #cari#
+                OR LOWER(kategori_dokumen) LIKE #cari#
+            </isNotEmpty>
+        <!-- </dynamic> -->
+        ORDER BY id ASC
+        LIMIT #limit# OFFSET #offset#
+    </select>
+
 </sqlMap>
