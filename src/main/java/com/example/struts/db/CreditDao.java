@@ -149,4 +149,25 @@ public class CreditDao {
         return params;
     }
 
+    public int countCreditDocuments(String noReferensi, String q){
+        try{
+            Map<String, Object> params = bikinParams(q, 0, 0);
+            Integer total = (Integer) sqlMap.queryForObject("countCreditDocuments", params);
+            return total == null ? 0 : total.intValue();
+        } catch (SQLException e){
+            throw new DataAccessException("hitung dokumen kredit gagal", e);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<CreditDocument> listDocumentsPaged(String noReferensi, String q, int limit, int offset){
+        try{
+            Map<String, Object> params = bikinParams(q, limit, offset);
+            params.put("noReferensi",noReferensi);
+            return sqlMap.queryForList("searchCreditDocumentsPaged", params);
+        }catch (SQLException e){
+            throw new DataAccessException("list dokumen kredit paged gagal", e);
+        }
+    }
+
 }
