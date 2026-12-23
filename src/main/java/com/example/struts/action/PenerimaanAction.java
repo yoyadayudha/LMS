@@ -8,7 +8,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-import org.apache.commons.collections.functors.ExceptionPredicate;
 import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
@@ -158,7 +157,7 @@ public class PenerimaanAction extends Action{
                     cd.setId(id);
 
                     cd.setNoDokumen(clean(request.getParameter("noDokumen_" + idStr)));
-                    cd.setTglDokumen(clean(request.getParameter("tglDokumen" + idStr)));
+                    cd.setTglDokumen(clean(request.getParameter("tglDokumen_" + idStr)));
                     cd.setKeterangan(clean(request.getParameter("keterangan_" + idStr)));
 
                     creditDao.updateCreditDocument(cd);
@@ -169,13 +168,7 @@ public class PenerimaanAction extends Action{
                 creditDao.updateCredit(noReferensi, "SUBMITTED");
             }
 
-            ActionRedirect redirect = new ActionRedirect(mapping.findForward("detail"));
-            redirect.setPath("/penerimaan.do");
-            redirect.addParameter("action", "detail");
-            redirect.addParameter("noReferensi", noReferensi);
-                redirect.addParameter("flash", "submitted");
-
-            return redirect;
+           return mapping.findForward("redirectList");
 
         }
 

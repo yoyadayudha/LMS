@@ -50,17 +50,21 @@
         <!-- Card 2: Search, Tabel Fillable, Pagination, Submit & Add Dokumen -->
         <div class="card">
             <h3>List Dokumen</h3>
-
-            <!-- Form 1: Search Dokumen -->
-            <form action="<%=request.getContextPath()%>/penerimaan.do" method="get" style="margin-bottom: 1rem;">
-                <input type="hidden" name="action" value="detail"/>
+            
+            <form action="<%=request.getContextPath()%>/penerimaan.do" method="post"
+                  style="margin-bottom: 1rem; display: flex; gap: 0.5rem; align-items: center;">
+                <input type="hidden" name="action" value="addDoc"/>
                 <input type="hidden" name="noReferensi" value="<bean:write name="credit" property="noReferensi"/>"/>
-                <input type="text" name="q" id="search-q" class="form-control"
-                       placeholder="Cari nama atau kategori dokumen"
-                       value="<bean:write name="q"/>"/>
-                <button type="submit" id="btn-search" class="btn btn-primary">Cari</button>
-                <a href="<%=request.getContextPath()%>/penerimaan.do?action=detail&noReferensi=<bean:write name="credit" property="noReferensi"/>"
-                   id="btn-search-reset" class="btn btn-secondary">Reset</a>
+
+                <select name="kodeDokumen" class="form-control" required="required" style="max-width: 350px;">
+                    <option value="">-- Pilih Dokumen dari Master --</option>
+                    <logic:iterate name="masterDocs" id="m">
+                        <option value="<bean:write name="m" property="kodeDokumen"/>">
+                            <bean:write name="m" property="namaDokumen"/> (<bean:write name="m" property="kategoriDokumen"/>)
+                        </option>
+                    </logic:iterate>
+                </select>
+                <button type="submit" id="btn-add-doc" class="btn btn-secondary">Add Dokumen</button>
             </form>
 
             <!-- Form 2: Tabel Fillable + Tombol Submit Dokumen -->
@@ -149,22 +153,7 @@
                 </div>
             </form>
 
-            <!-- Form 3: Add Dokumen (ambil dari master documentList.jsp yang aktif) -->
-            <form action="<%=request.getContextPath()%>/penerimaan.do" method="post"
-                  style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; display: flex; gap: 0.5rem; align-items: center;">
-                <input type="hidden" name="action" value="addDoc"/>
-                <input type="hidden" name="noReferensi" value="<bean:write name="credit" property="noReferensi"/>"/>
-
-                <select name="kodeDokumen" class="form-control" required="required" style="max-width: 350px;">
-                    <option value="">-- Pilih Dokumen dari Master --</option>
-                    <logic:iterate name="masterDocs" id="m">
-                        <option value="<bean:write name="m" property="kodeDokumen"/>">
-                            <bean:write name="m" property="namaDokumen"/> (<bean:write name="m" property="kategoriDokumen"/>)
-                        </option>
-                    </logic:iterate>
-                </select>
-                <button type="submit" id="btn-add-doc" class="btn btn-secondary">Add Dokumen</button>
-            </form>
+           
         </div>
     </div>
 </body>

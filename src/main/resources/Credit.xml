@@ -93,24 +93,27 @@
 
     <select id="countCredits" parameterClass="java.util.Map" resultClass="java.lang.Integer">
         SELECT COUNT (*) FROM CREDIT_APPLICATION
-        <dynamic prepend="WHERE">
+        WHERE status = 'PENDING'
+        <!-- <dynamic prepend="WHERE"> -->
             <isNotEmpty property="q">
-                LOWER(no_referensi) LIKE #cari#
-                OR LOWER(nama_debitur) LIKE #cari#
+                AND
+                (LOWER(no_referensi) LIKE #cari#
+                OR LOWER(nama_debitur) LIKE #cari#)
             </isNotEmpty>
-        </dynamic>
+        <!-- </dynamic> -->
     </select>
 
     <select id="searchCreditsPaged" parameterClass="java.util.Map" resultMap="creditAppResult">
         SELECT no_referensi, tipe_produk, id_customer, nama_debitur, user_ao, kode_tipe_pinjaman,
         nama_tipe_pinjaman, plafond, status
         FROM CREDIT_APPLICATION
-        <dynamic prepend="WHERE">
+        WHERE status = 'PENDING'
+        <!-- <dynamic prepend="WHERE"> -->
             <isNotEmpty property="q">
-                LOWER(no_referensi) LIKE #cari#
-                OR LOWER(nama_debitur) LIKE #cari#
+                AND (LOWER(no_referensi) LIKE #cari#
+                OR LOWER(nama_debitur) LIKE #cari#)
             </isNotEmpty>
-        </dynamic>
+        <!-- </dynamic> -->
         ORDER BY no_referensi DESC
         LIMIT #limit# OFFSET #offset#
     </select>
@@ -119,8 +122,8 @@
         SELECT COUNT (*) FROM CREDIT_DOCUMENT
         WHERE no_referensi = #noReferensi#
             <isNotEmpty property="q">
-                AND LOWER(nama_dokumen) LIKE #cari#
-                OR LOWER(kategori_dokumen) LIKE #cari#
+                AND (LOWER(nama_dokumen) LIKE #cari#
+                OR LOWER(kategori_dokumen) LIKE #cari#)
             </isNotEmpty>
     </select>
 
@@ -128,10 +131,11 @@
         SELECT id, no_referensi, kode_dokumen, nama_dokumen, kategori_dokumen,
             no_dokumen, tgl_dokumen, keterangan
         FROM CREDIT_DOCUMENT
+        WHERE no_referensi = #noReferensi#
         <!-- <dynamic prepend="WHERE"> -->
             <isNotEmpty property="q">
-                AND LOWER(nama_dokumen) LIKE #cari#
-                OR LOWER(kategori_dokumen) LIKE #cari#
+                AND (LOWER(nama_dokumen) LIKE #cari#
+                OR LOWER(kategori_dokumen) LIKE #cari#)
             </isNotEmpty>
         <!-- </dynamic> -->
         ORDER BY id ASC

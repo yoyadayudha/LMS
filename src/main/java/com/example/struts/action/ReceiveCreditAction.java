@@ -87,6 +87,7 @@ public class ReceiveCreditAction extends Action {
             app.setKodeTipePinjaman(kodeTipePinjaman);
             app.setNamaTipePinjaman(namaTipePinjaman);
             app.setPlafond(plafond);
+            app.setStatus("PENDING");
             creditDao.insertCredit(app);
         }
 
