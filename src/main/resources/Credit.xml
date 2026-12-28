@@ -142,4 +142,12 @@
         LIMIT #limit# OFFSET #offset#
     </select>
 
+    <select id="selectSubmittedCredits" resultMap="creditAppResult">
+        SELECT no_referensi, tipe_produk, id_customer, nama_debitur, user_ao, kode_tipe_pinjaman,
+        nama_tipe_pinjaman, plafond, status
+        FROM CREDIT_APPLICATION
+        WHERE status = 'SUBMITTED'
+        ORDER BY no_referensi ASC
+    </select>
+
 </sqlMap>
