@@ -1,0 +1,26 @@
+=== WRITE BACK LMS KE LOS ===
+No Referensi   : APP-20261001-00002
+Tipe Produk    : VEHICLE
+ID Customer    : 2
+Nama Debitur   : Koyomi Araragi
+Nama AO        : U561012
+Tipe Pinjaman  : KKB
+Plafond        : 1.0E8
+Status         : SUBMITTED
+
+=== DAFTAR DOKUMEN ===
+1. Buku Pemilik Kendaraan Bermotor (BPKB) asli (Dokumen Wajib)
+   Kode Dokumen : DOC001
+   No Dokumen   : 
+   Tgl Dokumen  : 
+   Keterangan   : 
+2. Fotokopi e-KTP Pemohon (Dokumen Wajib)
+   Kode Dokumen : DOC004
+   No Dokumen   : 
+   Tgl Dokumen  : 
+   Keterangan   : 
+3. Fotokopi Kartu Keluarga (KK) (Dokumen Wajib)
+   Kode Dokumen : DOC007
+   No Dokumen   : 
+   Tgl Dokumen  : 
+   Keterangan   : 

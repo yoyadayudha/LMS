@@ -117,29 +117,29 @@ public class CreditDao {
         }
     }
 
-    public int countCredits(String q){
-        try{
+    public int countCredits(String q) {
+        try {
             Map<String, Object> params = bikinParams(q, 0, 0);
             Integer total = (Integer) sqlMap.queryForObject("countCredits", params);
             return total == null ? 0 : total.intValue();
-        } catch (SQLException e){
+        } catch (SQLException e) {
             throw new DataAccessException("hitung kredit (search) gagal", e);
         }
     }
 
     @SuppressWarnings("unchecked")
-    public List<CreditApplication> listCredits(String q, int limit, int offset){
-        try{
+    public List<CreditApplication> listCredits(String q, int limit, int offset) {
+        try {
             Map<String, Object> params = bikinParams(q, limit, offset);
             return sqlMap.queryForList("searchCreditsPaged", params);
-        }catch (SQLException e){
+        } catch (SQLException e) {
             throw new DataAccessException("list kredit paged gagal", e);
         }
     }
 
-    private Map<String, Object> bikinParams(String q, int limit, int offset){
+    private Map<String, Object> bikinParams(String q, int limit, int offset) {
         Map<String, Object> params = new HashMap<>();
-        if(q != null && !q.trim().isEmpty()){
+        if (q != null && !q.trim().isEmpty()) {
             String kata = q.trim().toLowerCase();
             params.put("q", kata);
             params.put("cari", "%" + kata + "%");
@@ -149,24 +149,24 @@ public class CreditDao {
         return params;
     }
 
-    public int countCreditDocuments(String noReferensi, String q){
-        try{
+    public int countCreditDocuments(String noReferensi, String q) {
+        try {
             Map<String, Object> params = bikinParams(q, 0, 0);
             params.put("noReferensi", noReferensi);
             Integer total = (Integer) sqlMap.queryForObject("countCreditDocuments", params);
             return total == null ? 0 : total.intValue();
-        } catch (SQLException e){
+        } catch (SQLException e) {
             throw new DataAccessException("hitung dokumen kredit gagal", e);
         }
     }
 
     @SuppressWarnings("unchecked")
-    public List<CreditDocument> listDocumentsPaged(String noReferensi, String q, int limit, int offset){
-        try{
+    public List<CreditDocument> listDocumentsPaged(String noReferensi, String q, int limit, int offset) {
+        try {
             Map<String, Object> params = bikinParams(q, limit, offset);
-            params.put("noReferensi",noReferensi);
+            params.put("noReferensi", noReferensi);
             return sqlMap.queryForList("searchCreditDocumentsPaged", params);
-        }catch (SQLException e){
+        } catch (SQLException e) {
             throw new DataAccessException("list dokumen kredit paged gagal", e);
         }
     }

@@ -1,0 +1,21 @@
+=== WRITE BACK LMS KE LOS ===
+No Referensi   : APP-20261001-00014
+Tipe Produk    : PROPERTY
+ID Customer    : 3
+Nama Debitur   : Tsubasa Hanekawa
+Nama AO        : U561012
+Tipe Pinjaman  : KPR
+Plafond        : 3.4E7
+Status         : SUBMITTED
+
+=== DAFTAR DOKUMEN ===
+1. Buku Pemilik Kendaraan Bermotor (BPKB) asli (Dokumen Wajib)
+   Kode Dokumen : DOC001
+   No Dokumen   : 1
+   Tgl Dokumen  : 2006-10-11
+   Keterangan   : Asli
+2. Fotokopi e-KTP Pemohon (Dokumen Wajib)
+   Kode Dokumen : DOC004
+   No Dokumen   : 2
+   Tgl Dokumen  : 2006-04-04
+   Keterangan   : Fotokopi
