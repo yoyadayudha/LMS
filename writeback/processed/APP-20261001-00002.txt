@@ -11,16 +11,16 @@ Status         : SUBMITTED
 === DAFTAR DOKUMEN ===
 1. Buku Pemilik Kendaraan Bermotor (BPKB) asli (Dokumen Wajib)
    Kode Dokumen : DOC001
-   No Dokumen   : 
-   Tgl Dokumen  : 
-   Keterangan   : 
+   No Dokumen   : 1
+   Tgl Dokumen  : 2006-10-11
+   Keterangan   : Asli
 2. Fotokopi e-KTP Pemohon (Dokumen Wajib)
    Kode Dokumen : DOC004
-   No Dokumen   : 
-   Tgl Dokumen  : 
-   Keterangan   : 
+   No Dokumen   : 2
+   Tgl Dokumen  : 2006-04-04
+   Keterangan   : Fotokopi
 3. Fotokopi Kartu Keluarga (KK) (Dokumen Wajib)
    Kode Dokumen : DOC007
-   No Dokumen   : 
-   Tgl Dokumen  : 
-   Keterangan   : 
+   No Dokumen   : 3
+   Tgl Dokumen  : 2006-05-01
+   Keterangan   : Fotokopi

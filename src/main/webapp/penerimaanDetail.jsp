@@ -34,7 +34,6 @@
             </div>
         </logic:notEmpty>
 
-        <!-- Card 1: Info Detail Kredit -->
         <div class="card" style="margin-bottom: 1rem;">
             <h3>Detail Penerimaan Dokumen</h3>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem;">
@@ -47,7 +46,6 @@
             </div>
         </div>
 
-        <!-- Card 2: Search, Tabel Fillable, Pagination, Submit & Add Dokumen -->
         <div class="card">
             <h3>List Dokumen</h3>
             
@@ -67,7 +65,6 @@
                 <button type="submit" id="btn-add-doc" class="btn btn-secondary">Add Dokumen</button>
             </form>
 
-            <!-- Form 2: Tabel Fillable + Tombol Submit Dokumen -->
             <form action="<%=request.getContextPath()%>/penerimaan.do" method="post">
                 <input type="hidden" name="action" value="submitDoc"/>
                 <input type="hidden" name="noReferensi" value="<bean:write name="credit" property="noReferensi"/>"/>
@@ -122,7 +119,6 @@
                     </tbody>
                 </table>
 
-                <!-- Pagination -->
                 <div id="pagination" style="margin-top: 1rem; display: flex; gap: 0.5rem; align-items: center;">
                     <logic:equal name="hasPrev" value="true">
                         <a id="btn-prev" class="btn btn-secondary"
@@ -146,7 +142,6 @@
                     </logic:notEqual>
                 </div>
 
-                <!-- Tombol Submit Dokumen & Kembali -->
                 <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
                     <button type="submit" id="btn-submit-doc" class="btn btn-primary">Submit Dokumen</button>
                     <a href="<%=request.getContextPath()%>/penerimaan.do" class="btn btn-secondary">Kembali</a>
