@@ -31,7 +31,7 @@
                 <logic:equal name="flash" value="added">Dokumen berhasil ditambahkan ke daftar.</logic:equal>
                 <logic:equal name="flash" value="duplicate">Dokumen tersebut sudah ada di daftar.</logic:equal>
                 <logic:equal name="flash" value="submitted">Data dokumen berhasil disimpan &amp; disubmit.</logic:equal>
-                <logic:equal name="flash" value="emptyFields">no Dokumen, tgl Dokumen, dan keterangan wajib diisi!</logic>
+                <logic:equal name="flash" value="emptyFields">no Dokumen, tgl Dokumen, dan keterangan wajib diisi!</logic:equal>
             </div>
         </logic:notEmpty>
 
