@@ -99,7 +99,13 @@ public class PenerimaanAction extends Action{
             request.setAttribute("credit", credit);
             request.setAttribute("docList", docList);
             request.setAttribute("masterDocs", masterDocs);
-            request.setAttribute("flash", clean(request.getParameter("flash")));
+        
+            HttpSession session = request.getSession();
+            Object flash = session.getAttribute("flash");
+            if (flash != null) {
+                request.setAttribute("flash", flash);
+                session.removeAttribute("flash");
+            }
             setPaginationAttributes(request, q, qEnc, halaman, totalHalaman, totalData);
             return mapping.findForward("detail");
 
@@ -137,8 +143,8 @@ public class PenerimaanAction extends Action{
             redirect.setPath("/penerimaan.do");
             redirect.addParameter("action", "detail");
             redirect.addParameter("noReferensi", noReferensi);
-            if(!flash.isEmpty()){
-                redirect.addParameter("flash", flash);
+            if (!flash.isEmpty()) {
+                request.getSession().setAttribute("flash", flash);
             }
 
             return redirect;
@@ -152,15 +158,30 @@ public class PenerimaanAction extends Action{
 
             if(docIds != null){
                 for(String idStr : docIds){
+
+                    String noDok = clean(request.getParameter("noDokumen_" + idStr));
+                    String tglDok = clean(request.getParameter("tglDokumen_" + idStr));
+                    String ket = clean(request.getParameter("keterangan_" + idStr));
+                    
+                    if (noDok.isEmpty() || tglDok.isEmpty() || ket.isEmpty()){
+                        request.getSession().setAttribute("flash", "emptyFields");
+                        ActionRedirect redirect = new ActionRedirect(mapping.findForward("detail"));
+                        redirect.setPath("/penerimaan.do");
+                        redirect.addParameter("action", "detail");
+                        redirect.addParameter("noReferensi", noReferensi);
+                        return redirect;
+                    }
+                    
                     Long id = Long.valueOf(idStr);
                     CreditDocument cd = new CreditDocument();
                     cd.setId(id);
-
+                    
                     cd.setNoDokumen(clean(request.getParameter("noDokumen_" + idStr)));
                     cd.setTglDokumen(clean(request.getParameter("tglDokumen_" + idStr)));
                     cd.setKeterangan(clean(request.getParameter("keterangan_" + idStr)));
-
+                    
                     creditDao.updateCreditDocument(cd);
+                    
                 }
             }
 

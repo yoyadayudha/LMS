@@ -31,6 +31,7 @@
                 <logic:equal name="flash" value="added">Dokumen berhasil ditambahkan ke daftar.</logic:equal>
                 <logic:equal name="flash" value="duplicate">Dokumen tersebut sudah ada di daftar.</logic:equal>
                 <logic:equal name="flash" value="submitted">Data dokumen berhasil disimpan &amp; disubmit.</logic:equal>
+                <logic:equal name="flash" value="emptyFields">no Dokumen, tgl Dokumen, dan keterangan wajib diisi!</logic>
             </div>
         </logic:notEmpty>
 
@@ -92,18 +93,21 @@
                                         <input type="text"
                                                name="noDokumen_<bean:write name="doc" property="id"/>"
                                                value="<bean:write name="doc" property="noDokumen"/>"
+                                               required = "required"
                                                class="form-control" placeholder="No Dokumen"/>
                                     </td>
                                     <td>
                                         <input type="date"
                                                name="tglDokumen_<bean:write name="doc" property="id"/>"
                                                value="<bean:write name="doc" property="tglDokumen"/>"
+                                               required = "required"
                                                class="form-control"/>
                                     </td>
                                     <td>
                                         <input type="text"
                                                name="keterangan_<bean:write name="doc" property="id"/>"
                                                value="<bean:write name="doc" property="keterangan"/>"
+                                               required = "required"
                                                class="form-control" placeholder="Keterangan"/>
                                     </td>
                                 </tr>
