@@ -1,13 +1,16 @@
 package com.batch;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.PrintWriter;
-import java.util.List;
+import java.io.BufferedWriter;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.*;
 
 import com.example.struts.db.CreditDao;
 import com.example.struts.model.CreditApplication;
-import com.example.struts.model.CreditDocument;
 
 public class LosWriteBackBatchJob {
 
@@ -31,47 +34,42 @@ public class LosWriteBackBatchJob {
             folder.mkdirs();
         }
 
-        int sukses = 0;
+        SimpleDateFormat tglFormat = new SimpleDateFormat("MMddyyyy");
+        String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        File outFile = new File(folder, "writeback_" + timestamp + ".txt");
+
+        String tglSubmit = tglFormat.format(new Date());
+
+        List<CreditApplication> tertulis = new ArrayList<>();
+            
+        
+        try(BufferedWriter writer = Files.newBufferedWriter(outFile.toPath(), StandardCharsets.UTF_8))
+        {
         for (CreditApplication credit : submittedList) {
-            try {
-                List<CreditDocument> docs = creditDao.listDocumentsByRef(credit.getNoReferensi());
+               String baris = String.join("~",
+                credit.getNoReferensi(),
+                "SUBMITTED",
+                Objects.toString(credit.getUserAo(), ""),
+                tglSubmit
+               );
 
-                String safeName = credit.getNoReferensi().replaceAll("[^a-zA-Z0-9_-]", "_");
-                File outFile = new File(folder, safeName + ".txt");
-
-                try (PrintWriter writer = new PrintWriter(new FileWriter(outFile, false))) {
-                    writer.println("=== WRITE BACK LMS KE LOS ===");
-                    writer.println("No Referensi   : " + credit.getNoReferensi());
-                    writer.println("Tipe Produk    : " + credit.getTipeProduk());
-                    writer.println("ID Customer    : " + credit.getIdCustomer());
-                    writer.println("Nama Debitur   : " + credit.getNamaDebitur());
-                    writer.println("Nama AO        : " + credit.getUserAo());
-                    writer.println("Tipe Pinjaman  : " + credit.getNamaTipePinjaman());
-                    writer.println("Plafond        : " + credit.getPlafond());
-                    writer.println("Status         : SUBMITTED");
-                    writer.println();
-                    writer.println("=== DAFTAR DOKUMEN ===");
-
-                    int no = 1;
-                    for (CreditDocument doc : docs) {
-                        writer.println(no + ". " + doc.getNamaDokumen() + " (" + doc.getKategoriDokumen() + ")");
-                        writer.println("   Kode Dokumen : " + doc.getKodeDokumen());
-                        writer.println("   No Dokumen   : " + doc.getNoDokumen());
-                        writer.println("   Tgl Dokumen  : " + doc.getTglDokumen());
-                        writer.println("   Keterangan   : " + doc.getKeterangan());
-                        no++;
-                    }
-                }
-
-                creditDao.updateCredit(credit.getNoReferensi(), "EXPORTED");
-                sukses++;
-                System.out.println("Berhasil write file: " + outFile.getPath());
-
-            } catch (Exception e) {
-                System.out.println("Gagal proses " + credit.getNoReferensi() + ": " + e.getMessage());
+            writer.write(baris);
+            writer.newLine();
+            tertulis.add(credit);
             }
-        }
 
-        System.out.println("=== BATCH JOB SELESAI. Total di-export: " + sukses + " ===");
+        }catch(Exception e){
+            throw new RuntimeException("fail to write file: " + outFile.getPath(), e);
+        }
+            
+        System.out.println("Berhasil write file: " + outFile.getPath());
+            for (CreditApplication credit : tertulis) {
+                try{
+                    creditDao.updateCredit(credit.getNoReferensi(), "EXPORTED");
+                }catch (Exception e) {
+                    System.out.println("Gagal proses " + credit.getNoReferensi() + ": " + e.getMessage());
+                }
+        }
     }
 }
+
