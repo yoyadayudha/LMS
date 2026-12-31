@@ -9,7 +9,6 @@ import java.util.Map;
 
 import com.example.struts.model.CreditApplication;
 import com.example.struts.model.CreditDocument;
-import com.example.struts.model.Document;
 import com.ibatis.sqlmap.client.SqlMapClient;
 
 public class CreditDao {

@@ -1,7 +1,5 @@
 package com.example.struts.model;
 
-import java.io.Serializable;
-
 public class CreditDocument {
     private static final long serialVersionUID = 1L;
 
